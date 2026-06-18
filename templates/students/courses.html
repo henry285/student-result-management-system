@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Course Catalog</h1>
+      <p>Find your next course and see how many students are already registered.</p>
+    </div>
+    <a class="btn" href="{% url 'students:register_course' %}">Register for a Course</a>
+  </div>
+
+  <div class="card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Course Code</th>
+          <th>Course Name</th>
+          <th>Lecturer</th>
+          <th>Registrations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for course in courses %}
+          <tr>
+            <td>{{ course.code }}</td>
+            <td>{{ course.name }}</td>
+            <td>{{ course.lecturer.full_name if course.lecturer else 'TBA' }}</td>
+            <td>{{ course.registrations_count }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4">No courses are available yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

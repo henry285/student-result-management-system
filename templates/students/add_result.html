@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card form-card">
+    <h2>Add Result</h2>
+    <p>Choose a course and add your mark to keep your performance dashboard up to date.</p>
+    <form method="post">{% csrf_token %}
+      <div class="form-field">{{ form.course.label_tag }}{{ form.course }}</div>
+      <div class="form-field">{{ form.score.label_tag }}{{ form.score }}</div>
+      <div class="form-field">{{ form.max_score.label_tag }}{{ form.max_score }}</div>
+      <button class="btn" type="submit">Save Result</button>
+    </form>
+  </div>
+{% endblock %}

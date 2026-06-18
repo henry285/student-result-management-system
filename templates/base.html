@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Student Results</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/theme.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <a href="/">CloudResult</a>
+      <span>Student Portal</span>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'students:dashboard' %}">Dashboard</a>
+        <a href="{% url 'students:course_list' %}">Courses</a>
+        <a href="{% url 'students:lecturers' %}">Lecturers</a>
+        <a href="{% url 'accounts:logout' %}">Logout</a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Sign In</a>
+        <a href="{% url 'accounts:signup' %}">Sign Up</a>
+      {% endif %}
+      <button id="theme-toggle" aria-label="Toggle theme">Toggle</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>© CloudResult Student Result Management</p>
+  </footer>
+</body>
+</html>

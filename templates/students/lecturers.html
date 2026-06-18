@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Lecturers</h1>
+      <p>See which lecturers teach each course and how their classes are organized.</p>
+    </div>
+  </div>
+
+  <div class="grid-card-list">
+    {% for lecturer in lecturers %}
+      <div class="card lecturer-card">
+        <h3>{{ lecturer.full_name }}</h3>
+        <p>{{ lecturer.email }}</p>
+        <h4>Courses</h4>
+        <ul>
+          {% for course in lecturer.courses.all %}
+            <li>{{ course.code }} — {{ course.name }}</li>
+          {% empty %}
+            <li>No courses assigned.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% empty %}
+      <div class="card"><p>No lecturers have been added yet.</p></div>
+    {% endfor %}
+  </div>
+{% endblock %}

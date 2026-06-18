@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card performance-card">
+    <div class="performance-header">
+      <div>
+        <h2>Performance Overview</h2>
+        <p>Compare your marks across registered courses.</p>
+      </div>
+      <div class="performance-summary">
+        <span>Average</span>
+        <strong>{{ average }}%</strong>
+      </div>
+    </div>
+    <canvas id="performanceChart" width="400" height="240"></canvas>
+  </div>
+  <script>
+    const labels = {{ labels|safe }};
+    const data = {{ data|safe }};
+    const ctx = document.getElementById('performanceChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Percentage',
+          data: data,
+          backgroundColor: 'rgba(79, 70, 229, 0.85)',
+          borderRadius: 8,
+          borderWidth: 1,
+        }],
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+  </script>
+{% endblock %}

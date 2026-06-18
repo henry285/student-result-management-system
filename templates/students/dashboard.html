@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="dashboard-header">
+    <div>
+      <h1>Welcome back, {{ profile.full_name|default:user.username }}.</h1>
+      <p>Track your registered courses, view marks, and explore lecturer assignments in one place.</p>
+    </div>
+    <div class="dashboard-actions">
+      <a class="btn" href="{% url 'students:course_list' %}">Browse Courses</a>
+      <a class="btn" href="{% url 'students:register_course' %}">Register Course</a>
+      <a class="btn" href="{% url 'students:performance' %}">Performance Chart</a>
+    </div>
+  </section>
+
+  <div class="dashboard-grid">
+    <div class="card summary-card">
+      <div class="summary-row">
+        <div>
+          <h3>Average Score</h3>
+          <p>{{ average }}%</p>
+        </div>
+        <div>
+          <h3>My Courses</h3>
+          <p>{{ total_registered }}</p>
+        </div>
+      </div>
+      <div class="summary-row">
+        <div>
+          <h3>Available Courses</h3>
+          <p>{{ courses|length }}</p>
+        </div>
+        <div>
+          <h3>Recent Results</h3>
+          <p>{{ results|length }} entries</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Registered Courses</h2>
+      {% if registrations %}
+        <table class="table">
+          <thead>
+            <tr><th>Course</th><th>Lecturer</th><th>Registered</th></tr>
+          </thead>
+          <tbody>
+            {% for registration in registrations %}
+              <tr>
+                <td>{{ registration.course.name }}</td>
+                <td>{% if registration.course.lecturer %}{{ registration.course.lecturer.full_name }}{% else %}TBA{% endif %}</td>
+                <td>{{ registration.registered_at|date:'M d, Y' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="empty-state">You haven’t registered for any courses yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Recent Marks</h2>
+      {% if results %}
+        <table class="table">
+          <thead>
+            <tr><th>Course</th><th>Score</th><th>Percentage</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {% for r in results %}
+              <tr>
+                <td>{{ r.course.name if r.course else 'Course' }}</td>
+                <td>{{ r.score }} / {{ r.max_score }}</td>
+                <td>{{ r.percentage }}%</td>
+                <td>{{ r.date|date:'M d, Y' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="empty-state">No results have been recorded yet.</p>
+      {% endif %}
+      <a class="btn btn-secondary" href="{% url 'students:add_result' %}">Add Result</a>
+    </div>
+
+    <div class="card lecturers-card">
+      <h2>Lecturers & Courses</h2>
+      {% if courses %}
+        <ul class="lecturer-list">
+          {% for course in courses %}
+            <li>
+              <strong>{{ course.name }}</strong>
+              <span>{{ course.lecturer.full_name if course.lecturer else 'Tutor TBA' }}</span>
+              <small>{{ course.registrations_count }} students registered</small>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">No courses are available at the moment.</p>
+      {% endif %}
+      <a class="btn btn-secondary" href="{% url 'students:course_list' %}">View Course Catalog</a>
+    </div>
+  </div>
+{% endblock %}

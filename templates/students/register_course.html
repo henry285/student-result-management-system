@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card form-card">
+    <h2>Register for a Course</h2>
+    <p>Select a course from the list and join your classmates today.</p>
+    <form method="post">{% csrf_token %}
+      <div class="form-field">{{ form.course.label_tag }}{{ form.course }}</div>
+      <button class="btn" type="submit">Register</button>
+    </form>
+  </div>
+{% endblock %}
